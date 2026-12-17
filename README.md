@@ -25,7 +25,9 @@ takže nové `.md` soubory se zobrazí bez restartu. Host nastavíte přes `DJAN
 
 ## Přidání článku
 
-Vložte soubor `nazev-clanku.md` do složky `content/`. Adresa článku je jméno souboru,
+Vložte soubor `nazev-clanku.md` do složky `content/` nebo do libovolné (i vnořené) podsložky,
+např. `content/navody/django/start.md` → adresa `/navody/django/start/`. Na úvodní stránce jsou
+články seskupené podle složek; složky a soubory začínající tečkou se ignorují. Adresa článku je jméno souboru,
 titulek se bere z prvního nadpisu `# ...`. Články jsou řazeny podle data změny souboru.
 
 ## Konfigurace (proměnné prostředí)

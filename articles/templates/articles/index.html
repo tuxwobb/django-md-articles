@@ -1,11 +1,14 @@
 {% extends 'articles/base.html' %}
 {% block content %}
 <h1>Články</h1>
-<ul>
-  {% for a in articles %}
-    <li><a href="{% url 'detail' a.slug %}">{{ a.title }}</a> <small>({{ a.date|date:"j. n. Y" }})</small></li>
-  {% empty %}
-    <li>Zatím žádné články. Přidejte .md soubor do složky <code>content/</code>.</li>
-  {% endfor %}
-</ul>
+{% for folder, articles in groups %}
+  {% if folder %}<h2>{{ folder }}</h2>{% endif %}
+  <ul>
+    {% for a in articles %}
+      <li><a href="{% url 'detail' a.slug %}">{{ a.title }}</a> <small>({{ a.date|date:"j. n. Y" }})</small></li>
+    {% endfor %}
+  </ul>
+{% empty %}
+  <p>Zatím žádné články. Přidejte .md soubor do složky <code>content/</code>.</p>
+{% endfor %}
 {% endblock %}

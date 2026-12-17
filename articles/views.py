@@ -5,7 +5,7 @@ from . import services
 
 
 def index(request):
-    return render(request, 'articles/index.html', {'articles': services.list_articles()})
+    return render(request, 'articles/index.html', {'groups': services.grouped_articles()})
 
 
 def detail(request, slug):

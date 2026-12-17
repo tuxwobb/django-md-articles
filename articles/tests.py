@@ -7,6 +7,8 @@ class ArticleTests(TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         Path(self.tmp.name, 'hello.md').write_text('# Ahoj\n\nText **tučně**', encoding='utf-8')
+        Path(self.tmp.name, 'navody', 'django').mkdir(parents=True)
+        Path(self.tmp.name, 'navody', 'django', 'start.md').write_text('# Start', encoding='utf-8')
         self.override = override_settings(ARTICLES_DIR=self.tmp.name)
         self.override.enable()
 
@@ -24,3 +26,15 @@ class ArticleTests(TestCase):
 
     def test_missing_is_404(self):
         self.assertEqual(self.client.get('/nope/').status_code, 404)
+
+    def test_nested_article(self):
+        self.assertContains(self.client.get('/'), 'navody/django')
+        self.assertContains(self.client.get('/navody/django/start/'), 'Start')
+
+    def test_path_traversal_is_404(self):
+        Path(self.tmp.name, '..', 'secret.md').resolve().write_text('# Tajne')
+        try:
+            self.assertEqual(self.client.get('/../secret/').status_code, 404)
+            self.assertEqual(self.client.get('/navody/..%2F..%2Fsecret/').status_code, 404)
+        finally:
+            Path(self.tmp.name, '..', 'secret.md').resolve().unlink()
