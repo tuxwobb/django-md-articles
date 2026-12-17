@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Články{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+    a { color: #0b5fff; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    code { background: #f4f4f4; padding: 0 .2em; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: .3rem .6rem; }
+    img { max-width: 100%; }
+    header { border-bottom: 1px solid #ddd; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header><a href="{% url 'index' %}">← Všechny články</a></header>
+  {% block content %}{% endblock %}
+</body>
+</html>
