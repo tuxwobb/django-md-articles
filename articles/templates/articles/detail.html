@@ -1,5 +1,12 @@
 {% extends 'articles/base.html' %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block content %}
-<article>{{ article.html|safe }}</article>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'index' %}">Články</a></li>
+    {% if article.folder %}<li class="breadcrumb-item">{{ article.folder }}</li>{% endif %}
+    <li class="breadcrumb-item active" aria-current="page">{{ article.title }}</li>
+  </ol>
+</nav>
+<article class="article card shadow-sm"><div class="card-body p-4">{{ article.html|safe }}</div></article>
 {% endblock %}

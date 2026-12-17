@@ -1,14 +1,19 @@
 {% extends 'articles/base.html' %}
 {% block content %}
-<h1>Články</h1>
+<h1 class="mb-4">Články</h1>
 {% for folder, articles in groups %}
-  {% if folder %}<h2>{{ folder }}</h2>{% endif %}
-  <ul>
-    {% for a in articles %}
-      <li><a href="{% url 'detail' a.slug %}">{{ a.title }}</a> <small>({{ a.date|date:"j. n. Y" }})</small></li>
-    {% endfor %}
-  </ul>
+  <div class="card mb-4 shadow-sm">
+    {% if folder %}<div class="card-header fw-semibold">{{ folder }}</div>{% endif %}
+    <div class="list-group list-group-flush">
+      {% for a in articles %}
+        <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'detail' a.slug %}">
+          {{ a.title }}
+          <small class="text-body-secondary">{{ a.date|date:"j. n. Y" }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
 {% empty %}
-  <p>Zatím žádné články. Přidejte .md soubor do složky <code>content/</code>.</p>
+  <div class="alert alert-info">Zatím žádné články. Přidejte .md soubor do složky <code>content/</code>.</div>
 {% endfor %}
 {% endblock %}

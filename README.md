@@ -34,6 +34,10 @@ titulek se bere z prvního nadpisu `# ...`. Články jsou řazeny podle data zm�
 
 `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`1`/`0`), `DJANGO_ALLOWED_HOSTS` (čárkou oddělené).
 
+## Frontend
+
+Vzhled zajišťuje Bootstrap 5.3.3, vendorovaný v `articles/static/articles/` (funguje i offline).
+
 ## Testy
 
 ```bash
