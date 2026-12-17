@@ -13,6 +13,16 @@ python manage.py runserver
 
 Otevřete http://127.0.0.1:8000/.
 
+## Podman / Docker
+
+```bash
+export DJANGO_SECRET_KEY="$(openssl rand -hex 32)"
+podman compose up -d --build     # nebo: podman-compose up -d --build
+```
+
+Aplikace poběží na http://localhost:8000/. Složka `content/` je do kontejneru připojena,
+takže nové `.md` soubory se zobrazí bez restartu. Host nastavíte přes `DJANGO_ALLOWED_HOSTS`.
+
 ## Přidání článku
 
 Vložte soubor `nazev-clanku.md` do složky `content/`. Adresa článku je jméno souboru,
