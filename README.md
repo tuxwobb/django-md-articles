@@ -38,6 +38,11 @@ titulek se bere z prvního nadpisu `# ...`. Články jsou řazeny podle data zm�
 
 Vzhled zajišťuje Bootstrap 5.3.3, vendorovaný v `articles/static/articles/` (funguje i offline).
 
+## Mermaid diagramy
+
+Bloky ```` ```mermaid ```` v Markdownu se na stránce vykreslí jako diagram (Mermaid 11, vendorovaný
+v `articles/static/articles/`; načítá se jen u článků, které diagram obsahují).
+
 ## Testy
 
 ```bash

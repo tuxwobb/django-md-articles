@@ -38,3 +38,10 @@ class ArticleTests(TestCase):
             self.assertEqual(self.client.get('/navody/..%2F..%2Fsecret/').status_code, 404)
         finally:
             Path(self.tmp.name, '..', 'secret.md').resolve().unlink()
+
+    def test_mermaid_block_loads_script(self):
+        Path(self.tmp.name, 'diagram.md').write_text('# D\n\n```mermaid\ngraph TD; A-->B;\n```\n', encoding='utf-8')
+        r = self.client.get('/diagram/')
+        self.assertContains(r, 'language-mermaid')
+        self.assertContains(r, 'mermaid.min.js')
+        self.assertNotContains(self.client.get('/hello/'), 'mermaid.min.js')

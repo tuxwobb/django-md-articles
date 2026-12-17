@@ -16,6 +16,7 @@ class Article:
     date: datetime.datetime
     html: str = ''
     folder: str = ''
+    has_mermaid: bool = False
 
 
 def _title(text, fallback):
@@ -36,6 +37,7 @@ def _build(path, root, with_html=False):
         article.html = markdown.markdown(
             text, extensions=['fenced_code', 'tables', 'toc', 'codehilite']
         )
+        article.has_mermaid = 'language-mermaid' in article.html
     return article
 
 
