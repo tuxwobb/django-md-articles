@@ -15,7 +15,8 @@
 {% load static %}
 <script src="{% static 'articles/mermaid.min.js' %}"></script>
 <script>
-  document.querySelectorAll('code.language-mermaid').forEach(function (code) {
+  document.querySelectorAll('code[class*="language-"]').forEach(function (code) {
+    if (!/language-mermaid/i.test(code.className)) return;
     var div = document.createElement('div');
     div.className = 'mermaid text-center';
     div.textContent = code.textContent;

@@ -45,3 +45,7 @@ class ArticleTests(TestCase):
         self.assertContains(r, 'language-mermaid')
         self.assertContains(r, 'mermaid.min.js')
         self.assertNotContains(self.client.get('/hello/'), 'mermaid.min.js')
+
+    def test_mermaid_case_insensitive(self):
+        Path(self.tmp.name, 'd2.md').write_text('```Mermaid\ngraph TD; A-->B;\n```\n', encoding='utf-8')
+        self.assertContains(self.client.get('/d2/'), 'mermaid.min.js')

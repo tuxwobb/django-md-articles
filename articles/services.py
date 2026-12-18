@@ -35,9 +35,10 @@ def _build(path, root, with_html=False):
     )
     if with_html:
         article.html = markdown.markdown(
-            text, extensions=['fenced_code', 'tables', 'toc', 'codehilite']
+            text, extensions=['fenced_code', 'tables', 'toc', 'codehilite'],
+            extension_configs={'codehilite': {'use_pygments': False}},
         )
-        article.has_mermaid = 'language-mermaid' in article.html
+        article.has_mermaid = 'language-mermaid' in article.html.lower()
     return article
 
 
